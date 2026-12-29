@@ -10,6 +10,10 @@ pequeno negócio (CSV ou Excel, no formato que o banco exporta) em um relatório
 financeiro completo: planilha Excel com dashboard e gráficos, relatório resumido
 em Markdown e CSV limpo e categorizado.
 
+<p align="center">
+🟢 <strong>Live Preview:</strong> <a href="https://cagusto.github.io/relatorios-financeiros-automatizados/powerbi/dashboard.html">Acesse o Dashboard Interativo</a>
+</p>
+
 ## O que ela faz
 
 1. **Ingestão flexível** — lê `.csv` (separador `;` ou `,`, UTF-8 ou latin-1) e
