@@ -1,0 +1,326 @@
+data;descricao;valor;tipo;categoria
+2025-01-01;Cartão crédito - vendas do dia;1013.62;entrada;Vendas
+2025-01-01;Boleto recebido - cliente mensalista;433.46;entrada;Vendas
+2025-01-02;PIX recebido - venda balcão;239.93;entrada;Vendas
+2025-01-04;DAS - imposto Simples Nacional;-632.87;saida;Impostos e taxas
+2025-01-05;PIX recebido - venda balcão;986.18;entrada;Vendas
+2025-01-08;PIX recebido - venda balcão;838.39;entrada;Vendas
+2025-01-09;Assinatura sistema de gestão;-99.0;saida;Software
+2025-01-10;Energia elétrica;-516.45;saida;Utilidades
+2025-01-11;Boleto recebido - cliente mensalista;319.01;entrada;Vendas
+2025-01-12;Boleto recebido - cliente mensalista;1153.12;entrada;Vendas
+2025-01-12;Combustível entregas;-304.75;saida;Utilidades
+2025-01-12;Marketing - anúncio redes sociais;-223.19;saida;Marketing
+2025-01-13;PIX recebido - venda balcão;826.61;entrada;Vendas
+2025-01-13;PIX recebido - venda balcão;579.49;entrada;Vendas
+2025-01-15;Salário funcionário;-2200.0;saida;Folha de pagamento
+2025-01-18;PIX recebido - venda balcão;875.83;entrada;Vendas
+2025-01-19;Boleto recebido - cliente mensalista;1156.07;entrada;Vendas
+2025-01-22;Aluguel do ponto comercial;-1800.0;saida;Aluguel
+2025-01-22;Tarifa bancária;-47.68;saida;Impostos e taxas
+2025-01-23;PIX recebido - encomenda;402.16;entrada;Vendas
+2025-01-23;Compra mercadoria - fornecedor Alfa;-987.8;saida;Fornecedores
+2025-01-24;PIX recebido - encomenda;806.37;entrada;Vendas
+2025-01-25;Boleto recebido - cliente mensalista;250.83;entrada;Vendas
+2025-01-27;Boleto recebido - cliente mensalista;859.01;entrada;Vendas
+2025-01-28;Internet fibra empresarial;-149.0;saida;Utilidades
+2025-02-01;Energia elétrica;-443.27;saida;Utilidades
+2025-02-02;Boleto recebido - cliente mensalista;652.5;entrada;Vendas
+2025-02-02;PIX recebido - venda balcão;325.11;entrada;Vendas
+2025-02-03;Cartão crédito - vendas do dia;1327.48;entrada;Vendas
+2025-02-04;Internet fibra empresarial;-149.0;saida;Utilidades
+2025-02-04;Marketing - anúncio redes sociais;-282.08;saida;Marketing
+2025-02-05;PIX recebido - encomenda;243.45;entrada;Vendas
+2025-02-05;Cartão crédito - vendas do dia;1105.79;entrada;Vendas
+2025-02-06;PIX recebido - encomenda;909.91;entrada;Vendas
+2025-02-06;Combustível entregas;-426.86;saida;Utilidades
+2025-02-09;Tarifa bancária;-59.02;saida;Impostos e taxas
+2025-02-13;Boleto recebido - cliente mensalista;1428.19;entrada;Vendas
+2025-02-13;PIX recebido - encomenda;909.22;entrada;Vendas
+2025-02-14;PIX recebido - encomenda;600.86;entrada;Vendas
+2025-02-15;Compra mercadoria - fornecedor Alfa;-2228.61;saida;Fornecedores
+2025-02-16;PIX recebido - encomenda;1289.97;entrada;Vendas
+2025-02-18;Aluguel do ponto comercial;-1800.0;saida;Aluguel
+2025-02-18;Boleto recebido - cliente mensalista;1108.46;entrada;Vendas
+2025-02-18;DAS - imposto Simples Nacional;-840.49;saida;Impostos e taxas
+2025-02-18;Cartão crédito - vendas do dia;339.03;entrada;Vendas
+2025-02-19;Boleto recebido - cliente mensalista;403.93;entrada;Vendas
+2025-02-21;PIX recebido - encomenda;311.96;entrada;Vendas
+2025-02-21;Cartão crédito - vendas do dia;1026.2;entrada;Vendas
+2025-02-24;Assinatura sistema de gestão;-99.0;saida;Software
+2025-02-25;Salário funcionário;-2200.0;saida;Folha de pagamento
+2025-02-27;PIX recebido - venda balcão;425.58;entrada;Vendas
+2025-03-01;Compra mercadoria - fornecedor Alfa;-991.68;saida;Fornecedores
+2025-03-03;Energia elétrica;-497.3;saida;Utilidades
+2025-03-08;PIX recebido - venda balcão;585.91;entrada;Vendas
+2025-03-08;PIX recebido - venda balcão;243.41;entrada;Vendas
+2025-03-08;Assinatura sistema de gestão;-99.0;saida;Software
+2025-03-10;Cartão crédito - vendas do dia;334.57;entrada;Vendas
+2025-03-12;Boleto recebido - cliente mensalista;452.09;entrada;Vendas
+2025-03-13;Boleto recebido - cliente mensalista;721.61;entrada;Vendas
+2025-03-16;PIX recebido - venda balcão;278.98;entrada;Vendas
+2025-03-16;PIX recebido - venda balcão;1454.13;entrada;Vendas
+2025-03-16;Cartão crédito - vendas do dia;486.83;entrada;Vendas
+2025-03-17;DAS - imposto Simples Nacional;-553.28;saida;Impostos e taxas
+2025-03-17;PIX recebido - venda balcão;1308.32;entrada;Vendas
+2025-03-17;PIX recebido - encomenda;291.38;entrada;Vendas
+2025-03-18;Cartão crédito - vendas do dia;301.4;entrada;Vendas
+2025-03-18;Cartão crédito - vendas do dia;1094.53;entrada;Vendas
+2025-03-18;Marketing - anúncio redes sociais;-209.54;saida;Marketing
+2025-03-19;Combustível entregas;-488.11;saida;Utilidades
+2025-03-19;Cartão crédito - vendas do dia;925.6;entrada;Vendas
+2025-03-21;Aluguel do ponto comercial;-1800.0;saida;Aluguel
+2025-03-22;Salário funcionário;-2200.0;saida;Folha de pagamento
+2025-03-25;PIX recebido - venda balcão;939.85;entrada;Vendas
+2025-03-25;Cartão crédito - vendas do dia;859.03;entrada;Vendas
+2025-03-26;Tarifa bancária;-39.25;saida;Impostos e taxas
+2025-03-28;PIX recebido - encomenda;1435.65;entrada;Vendas
+2025-03-28;Internet fibra empresarial;-149.0;saida;Utilidades
+2025-04-01;PIX recebido - encomenda;500.81;entrada;Vendas
+2025-04-02;DAS - imposto Simples Nacional;-744.34;saida;Impostos e taxas
+2025-04-02;PIX recebido - venda balcão;215.37;entrada;Vendas
+2025-04-02;Tarifa bancária;-58.63;saida;Impostos e taxas
+2025-04-04;Cartão crédito - vendas do dia;398.11;entrada;Vendas
+2025-04-04;PIX recebido - encomenda;625.12;entrada;Vendas
+2025-04-06;Boleto recebido - cliente mensalista;776.26;entrada;Vendas
+2025-04-07;Internet fibra empresarial;-149.0;saida;Utilidades
+2025-04-11;Marketing - anúncio redes sociais;-175.72;saida;Marketing
+2025-04-13;PIX recebido - venda balcão;360.5;entrada;Vendas
+2025-04-14;PIX recebido - encomenda;1336.03;entrada;Vendas
+2025-04-16;PIX recebido - encomenda;429.02;entrada;Vendas
+2025-04-18;Salário funcionário;-2200.0;saida;Folha de pagamento
+2025-04-18;PIX recebido - venda balcão;1482.74;entrada;Vendas
+2025-04-18;PIX recebido - encomenda;326.38;entrada;Vendas
+2025-04-19;Combustível entregas;-438.39;saida;Utilidades
+2025-04-23;Energia elétrica;-396.8;saida;Utilidades
+2025-04-23;Compra mercadoria - fornecedor Alfa;-3384.76;saida;Fornecedores
+2025-04-24;Boleto recebido - cliente mensalista;1247.79;entrada;Vendas
+2025-04-25;Cartão crédito - vendas do dia;362.84;entrada;Vendas
+2025-04-26;Aluguel do ponto comercial;-1800.0;saida;Aluguel
+2025-04-26;PIX recebido - encomenda;528.78;entrada;Vendas
+2025-04-28;PIX recebido - venda balcão;201.38;entrada;Vendas
+2025-04-28;Assinatura sistema de gestão;-99.0;saida;Software
+2025-04-28;PIX recebido - venda balcão;749.06;entrada;Vendas
+2025-05-02;PIX recebido - venda balcão;735.4;entrada;Vendas
+2025-05-03;Cartão crédito - vendas do dia;713.25;entrada;Vendas
+2025-05-04;Internet fibra empresarial;-149.0;saida;Utilidades
+2025-05-05;DAS - imposto Simples Nacional;-572.51;saida;Impostos e taxas
+2025-05-05;Energia elétrica;-343.47;saida;Utilidades
+2025-05-07;Boleto recebido - cliente mensalista;324.29;entrada;Vendas
+2025-05-07;Boleto recebido - cliente mensalista;476.58;entrada;Vendas
+2025-05-10;PIX recebido - encomenda;587.67;entrada;Vendas
+2025-05-11;Marketing - anúncio redes sociais;-241.62;saida;Marketing
+2025-05-12;PIX recebido - venda balcão;1394.92;entrada;Vendas
+2025-05-12;Boleto recebido - cliente mensalista;360.55;entrada;Vendas
+2025-05-13;Cartão crédito - vendas do dia;1097.34;entrada;Vendas
+2025-05-17;Assinatura sistema de gestão;-99.0;saida;Software
+2025-05-18;Compra mercadoria - fornecedor Alfa;-1608.32;saida;Fornecedores
+2025-05-19;Cartão crédito - vendas do dia;964.34;entrada;Vendas
+2025-05-19;Boleto recebido - cliente mensalista;1474.39;entrada;Vendas
+2025-05-20;PIX recebido - venda balcão;239.43;entrada;Vendas
+2025-05-20;Salário funcionário;-2200.0;saida;Folha de pagamento
+2025-05-21;Combustível entregas;-626.46;saida;Utilidades
+2025-05-22;Aluguel do ponto comercial;-1800.0;saida;Aluguel
+2025-05-25;PIX recebido - venda balcão;147.75;entrada;Vendas
+2025-05-26;PIX recebido - venda balcão;1091.85;entrada;Vendas
+2025-05-27;Boleto recebido - cliente mensalista;1011.3;entrada;Vendas
+2025-05-28;Cartão crédito - vendas do dia;232.63;entrada;Vendas
+2025-05-28;Tarifa bancária;-26.78;saida;Impostos e taxas
+2025-06-01;Cartão crédito - vendas do dia;1222.22;entrada;Vendas
+2025-06-02;PIX recebido - encomenda;465.42;entrada;Vendas
+2025-06-04;PIX recebido - venda balcão;1529.11;entrada;Vendas
+2025-06-05;PIX recebido - encomenda;325.6;entrada;Vendas
+2025-06-07;DAS - imposto Simples Nacional;-643.14;saida;Impostos e taxas
+2025-06-07;Cartão crédito - vendas do dia;1119.73;entrada;Vendas
+2025-06-08;Cartão crédito - vendas do dia;1574.98;entrada;Vendas
+2025-06-08;Internet fibra empresarial;-149.0;saida;Utilidades
+2025-06-09;Cartão crédito - vendas do dia;1229.09;entrada;Vendas
+2025-06-09;Salário funcionário;-2200.0;saida;Folha de pagamento
+2025-06-10;Boleto recebido - cliente mensalista;1461.3;entrada;Vendas
+2025-06-11;PIX recebido - encomenda;1318.89;entrada;Vendas
+2025-06-11;Cartão crédito - vendas do dia;1075.83;entrada;Vendas
+2025-06-12;PIX recebido - encomenda;1571.49;entrada;Vendas
+2025-06-12;Aluguel do ponto comercial;-1800.0;saida;Aluguel
+2025-06-18;Tarifa bancária;-36.59;saida;Impostos e taxas
+2025-06-18;PIX recebido - encomenda;963.65;entrada;Vendas
+2025-06-21;Combustível entregas;-454.7;saida;Utilidades
+2025-06-22;Assinatura sistema de gestão;-99.0;saida;Software
+2025-06-23;Cartão crédito - vendas do dia;941.11;entrada;Vendas
+2025-06-24;Cartão crédito - vendas do dia;1500.72;entrada;Vendas
+2025-06-25;Marketing - anúncio redes sociais;-275.61;saida;Marketing
+2025-06-26;PIX recebido - venda balcão;701.1;entrada;Vendas
+2025-06-26;Energia elétrica;-489.12;saida;Utilidades
+2025-06-26;Cartão crédito - vendas do dia;1435.44;entrada;Vendas
+2025-06-26;PIX recebido - venda balcão;1461.22;entrada;Vendas
+2025-06-27;Boleto recebido - cliente mensalista;202.9;entrada;Vendas
+2025-06-27;Boleto recebido - cliente mensalista;995.45;entrada;Vendas
+2025-06-27;Compra mercadoria - fornecedor Alfa;-3279.82;saida;Fornecedores
+2025-06-28;Cartão crédito - vendas do dia;530.74;entrada;Vendas
+2025-07-03;Boleto recebido - cliente mensalista;1082.81;entrada;Vendas
+2025-07-04;Boleto recebido - cliente mensalista;411.31;entrada;Vendas
+2025-07-06;Compra mercadoria - fornecedor Alfa;-2461.89;saida;Fornecedores
+2025-07-07;Combustível entregas;-455.59;saida;Utilidades
+2025-07-09;PIX recebido - venda balcão;305.33;entrada;Vendas
+2025-07-10;Internet fibra empresarial;-149.0;saida;Utilidades
+2025-07-10;Aluguel do ponto comercial;-1800.0;saida;Aluguel
+2025-07-10;Boleto recebido - cliente mensalista;1148.88;entrada;Vendas
+2025-07-11;PIX recebido - encomenda;1194.66;entrada;Vendas
+2025-07-11;PIX recebido - encomenda;1057.22;entrada;Vendas
+2025-07-14;Boleto recebido - cliente mensalista;1241.99;entrada;Vendas
+2025-07-15;Marketing - anúncio redes sociais;-348.97;saida;Marketing
+2025-07-17;PIX recebido - venda balcão;723.4;entrada;Vendas
+2025-07-18;Cartão crédito - vendas do dia;431.36;entrada;Vendas
+2025-07-19;Cartão crédito - vendas do dia;526.33;entrada;Vendas
+2025-07-21;Salário funcionário;-2200.0;saida;Folha de pagamento
+2025-07-22;PIX recebido - venda balcão;1228.72;entrada;Vendas
+2025-07-22;PIX recebido - encomenda;1164.62;entrada;Vendas
+2025-07-23;PIX recebido - encomenda;144.15;entrada;Vendas
+2025-07-26;Tarifa bancária;-50.76;saida;Impostos e taxas
+2025-07-26;Cartão crédito - vendas do dia;691.72;entrada;Vendas
+2025-07-26;Assinatura sistema de gestão;-99.0;saida;Software
+2025-07-26;DAS - imposto Simples Nacional;-744.79;saida;Impostos e taxas
+2025-07-27;Energia elétrica;-280.1;saida;Utilidades
+2025-08-02;Cartão crédito - vendas do dia;1669.12;entrada;Vendas
+2025-08-05;PIX recebido - venda balcão;1527.75;entrada;Vendas
+2025-08-06;Aluguel do ponto comercial;-1800.0;saida;Aluguel
+2025-08-08;Cartão crédito - vendas do dia;373.42;entrada;Vendas
+2025-08-08;PIX recebido - venda balcão;852.17;entrada;Vendas
+2025-08-08;Cartão crédito - vendas do dia;1390.61;entrada;Vendas
+2025-08-10;Assinatura sistema de gestão;-99.0;saida;Software
+2025-08-10;Boleto recebido - cliente mensalista;289.84;entrada;Vendas
+2025-08-11;Tarifa bancária;-36.19;saida;Impostos e taxas
+2025-08-13;PIX recebido - encomenda;764.18;entrada;Vendas
+2025-08-15;PIX recebido - encomenda;1431.59;entrada;Vendas
+2025-08-15;Combustível entregas;-238.74;saida;Utilidades
+2025-08-16;Energia elétrica;-388.02;saida;Utilidades
+2025-08-18;Boleto recebido - cliente mensalista;1616.62;entrada;Vendas
+2025-08-18;Compra mercadoria - fornecedor Alfa;-2003.97;saida;Fornecedores
+2025-08-20;PIX recebido - venda balcão;850.55;entrada;Vendas
+2025-08-21;Cartão crédito - vendas do dia;1257.77;entrada;Vendas
+2025-08-21;DAS - imposto Simples Nacional;-575.29;saida;Impostos e taxas
+2025-08-21;Marketing - anúncio redes sociais;-257.66;saida;Marketing
+2025-08-23;PIX recebido - encomenda;222.98;entrada;Vendas
+2025-08-25;Salário funcionário;-2200.0;saida;Folha de pagamento
+2025-08-25;Internet fibra empresarial;-149.0;saida;Utilidades
+2025-08-25;Cartão crédito - vendas do dia;1187.23;entrada;Vendas
+2025-08-26;PIX recebido - encomenda;1179.14;entrada;Vendas
+2025-08-28;PIX recebido - venda balcão;1350.82;entrada;Vendas
+2025-09-01;DAS - imposto Simples Nacional;-951.78;saida;Impostos e taxas
+2025-09-03;Energia elétrica;-467.5;saida;Utilidades
+2025-09-03;Cartão crédito - vendas do dia;388.2;entrada;Vendas
+2025-09-03;PIX recebido - encomenda;179.57;entrada;Vendas
+2025-09-03;PIX recebido - encomenda;795.74;entrada;Vendas
+2025-09-04;Assinatura sistema de gestão;-99.0;saida;Software
+2025-09-05;Combustível entregas;-436.78;saida;Utilidades
+2025-09-06;PIX recebido - venda balcão;561.72;entrada;Vendas
+2025-09-07;PIX recebido - encomenda;766.98;entrada;Vendas
+2025-09-07;Tarifa bancária;-41.28;saida;Impostos e taxas
+2025-09-07;Salário funcionário;-2200.0;saida;Folha de pagamento
+2025-09-09;PIX recebido - encomenda;919.61;entrada;Vendas
+2025-09-11;PIX recebido - encomenda;590.45;entrada;Vendas
+2025-09-11;Cartão crédito - vendas do dia;870.5;entrada;Vendas
+2025-09-12;Aluguel do ponto comercial;-1800.0;saida;Aluguel
+2025-09-12;Boleto recebido - cliente mensalista;1344.72;entrada;Vendas
+2025-09-13;Boleto recebido - cliente mensalista;1210.44;entrada;Vendas
+2025-09-13;Cartão crédito - vendas do dia;1270.03;entrada;Vendas
+2025-09-14;Cartão crédito - vendas do dia;1524.67;entrada;Vendas
+2025-09-18;PIX recebido - encomenda;808.72;entrada;Vendas
+2025-09-18;Compra mercadoria - fornecedor Alfa;-940.63;saida;Fornecedores
+2025-09-19;PIX recebido - venda balcão;282.04;entrada;Vendas
+2025-09-20;PIX recebido - venda balcão;1588.28;entrada;Vendas
+2025-09-20;Marketing - anúncio redes sociais;-218.57;saida;Marketing
+2025-09-21;Internet fibra empresarial;-149.0;saida;Utilidades
+2025-09-24;Cartão crédito - vendas do dia;923.72;entrada;Vendas
+2025-09-25;PIX recebido - encomenda;905.86;entrada;Vendas
+2025-09-25;PIX recebido - venda balcão;1508.61;entrada;Vendas
+2025-09-26;PIX recebido - encomenda;1298.22;entrada;Vendas
+2025-09-27;PIX recebido - encomenda;549.21;entrada;Vendas
+2025-09-27;PIX recebido - encomenda;1608.3;entrada;Vendas
+2025-09-28;PIX recebido - encomenda;1003.06;entrada;Vendas
+2025-10-01;Salário funcionário;-2200.0;saida;Folha de pagamento
+2025-10-01;Boleto recebido - cliente mensalista;1088.42;entrada;Vendas
+2025-10-03;Aluguel do ponto comercial;-1800.0;saida;Aluguel
+2025-10-06;Boleto recebido - cliente mensalista;328.13;entrada;Vendas
+2025-10-07;Combustível entregas;-377.41;saida;Utilidades
+2025-10-07;PIX recebido - venda balcão;1114.91;entrada;Vendas
+2025-10-08;Compra mercadoria - fornecedor Alfa;-3042.97;saida;Fornecedores
+2025-10-09;Assinatura sistema de gestão;-99.0;saida;Software
+2025-10-11;Marketing - anúncio redes sociais;-231.83;saida;Marketing
+2025-10-12;PIX recebido - encomenda;1302.2;entrada;Vendas
+2025-10-13;PIX recebido - encomenda;1682.85;entrada;Vendas
+2025-10-14;Boleto recebido - cliente mensalista;264.5;entrada;Vendas
+2025-10-14;PIX recebido - encomenda;323.96;entrada;Vendas
+2025-10-14;Cartão crédito - vendas do dia;1345.26;entrada;Vendas
+2025-10-15;Internet fibra empresarial;-149.0;saida;Utilidades
+2025-10-15;Energia elétrica;-338.53;saida;Utilidades
+2025-10-18;PIX recebido - encomenda;908.1;entrada;Vendas
+2025-10-19;PIX recebido - venda balcão;716.81;entrada;Vendas
+2025-10-20;Tarifa bancária;-49.54;saida;Impostos e taxas
+2025-10-20;PIX recebido - venda balcão;1446.75;entrada;Vendas
+2025-10-20;PIX recebido - venda balcão;1416.78;entrada;Vendas
+2025-10-21;Boleto recebido - cliente mensalista;1153.63;entrada;Vendas
+2025-10-21;Boleto recebido - cliente mensalista;172.97;entrada;Vendas
+2025-10-22;DAS - imposto Simples Nacional;-632.23;saida;Impostos e taxas
+2025-10-25;Boleto recebido - cliente mensalista;425.16;entrada;Vendas
+2025-10-25;Boleto recebido - cliente mensalista;1534.64;entrada;Vendas
+2025-10-27;Cartão crédito - vendas do dia;318.05;entrada;Vendas
+2025-10-27;Boleto recebido - cliente mensalista;676.34;entrada;Vendas
+2025-11-01;Marketing - anúncio redes sociais;-408.33;saida;Marketing
+2025-11-02;Tarifa bancária;-33.84;saida;Impostos e taxas
+2025-11-02;Energia elétrica;-412.81;saida;Utilidades
+2025-11-03;Boleto recebido - cliente mensalista;524.74;entrada;Vendas
+2025-11-07;PIX recebido - venda balcão;557.62;entrada;Vendas
+2025-11-08;PIX recebido - venda balcão;1356.22;entrada;Vendas
+2025-11-08;PIX recebido - encomenda;1230.78;entrada;Vendas
+2025-11-09;Aluguel do ponto comercial;-1800.0;saida;Aluguel
+2025-11-11;Assinatura sistema de gestão;-99.0;saida;Software
+2025-11-11;PIX recebido - venda balcão;1392.15;entrada;Vendas
+2025-11-12;Cartão crédito - vendas do dia;658.97;entrada;Vendas
+2025-11-14;PIX recebido - encomenda;1079.81;entrada;Vendas
+2025-11-15;Boleto recebido - cliente mensalista;666.22;entrada;Vendas
+2025-11-16;Salário funcionário;-2200.0;saida;Folha de pagamento
+2025-11-16;Combustível entregas;-439.36;saida;Utilidades
+2025-11-16;PIX recebido - encomenda;1475.44;entrada;Vendas
+2025-11-17;Boleto recebido - cliente mensalista;864.04;entrada;Vendas
+2025-11-18;PIX recebido - venda balcão;1015.67;entrada;Vendas
+2025-11-19;Boleto recebido - cliente mensalista;943.51;entrada;Vendas
+2025-11-19;Boleto recebido - cliente mensalista;1787.57;entrada;Vendas
+2025-11-21;DAS - imposto Simples Nacional;-906.34;saida;Impostos e taxas
+2025-11-23;Cartão crédito - vendas do dia;665.53;entrada;Vendas
+2025-11-23;Internet fibra empresarial;-149.0;saida;Utilidades
+2025-11-23;Compra mercadoria - fornecedor Alfa;-2242.16;saida;Fornecedores
+2025-11-24;PIX recebido - encomenda;616.1;entrada;Vendas
+2025-11-24;Boleto recebido - cliente mensalista;741.41;entrada;Vendas
+2025-11-25;Cartão crédito - vendas do dia;474.72;entrada;Vendas
+2025-11-27;Cartão crédito - vendas do dia;648.95;entrada;Vendas
+2025-12-03;Combustível entregas;-314.46;saida;Utilidades
+2025-12-03;PIX recebido - venda balcão;417.9;entrada;Vendas
+2025-12-03;Cartão crédito - vendas do dia;567.95;entrada;Vendas
+2025-12-04;PIX recebido - venda balcão;841.76;entrada;Vendas
+2025-12-06;Boleto recebido - cliente mensalista;1172.6;entrada;Vendas
+2025-12-07;Cartão crédito - vendas do dia;610.13;entrada;Vendas
+2025-12-08;PIX recebido - venda balcão;1109.66;entrada;Vendas
+2025-12-09;Cartão crédito - vendas do dia;281.17;entrada;Vendas
+2025-12-09;Cartão crédito - vendas do dia;883.36;entrada;Vendas
+2025-12-09;Energia elétrica;-400.11;saida;Utilidades
+2025-12-10;Boleto recebido - cliente mensalista;1356.37;entrada;Vendas
+2025-12-10;PIX recebido - encomenda;679.48;entrada;Vendas
+2025-12-13;PIX recebido - encomenda;1706.24;entrada;Vendas
+2025-12-14;Salário funcionário;-2200.0;saida;Folha de pagamento
+2025-12-14;PIX recebido - encomenda;1333.19;entrada;Vendas
+2025-12-14;Cartão crédito - vendas do dia;1480.14;entrada;Vendas
+2025-12-15;PIX recebido - venda balcão;1329.8;entrada;Vendas
+2025-12-15;Compra mercadoria - fornecedor Alfa;-2659.43;saida;Fornecedores
+2025-12-16;Internet fibra empresarial;-149.0;saida;Utilidades
+2025-12-16;Boleto recebido - cliente mensalista;215.17;entrada;Vendas
+2025-12-18;PIX recebido - venda balcão;426.08;entrada;Vendas
+2025-12-18;Cartão crédito - vendas do dia;1262.13;entrada;Vendas
+2025-12-19;Tarifa bancária;-45.55;saida;Impostos e taxas
+2025-12-20;DAS - imposto Simples Nacional;-442.32;saida;Impostos e taxas
+2025-12-20;Marketing - anúncio redes sociais;-262.67;saida;Marketing
+2025-12-20;PIX recebido - venda balcão;1197.44;entrada;Vendas
+2025-12-22;Assinatura sistema de gestão;-99.0;saida;Software
+2025-12-23;Aluguel do ponto comercial;-1800.0;saida;Aluguel
+2025-12-24;PIX recebido - venda balcão;1772.78;entrada;Vendas
+2025-12-26;Boleto recebido - cliente mensalista;304.61;entrada;Vendas
+2025-12-27;Boleto recebido - cliente mensalista;907.21;entrada;Vendas
