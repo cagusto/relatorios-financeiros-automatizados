@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório Financeiro — Visão Geral</title>
+<style>
+  :root{
+    --navy:#0f2a43; --navy2:#16395c; --teal:#0e7c7b; --teal-soft:#e3f2f1;
+    --amber:#e8a13a; --red:#c0504d; --green:#1e9e6a;
+    --bg:#eef1f5; --card:#ffffff; --ink:#1c2b3a; --muted:#6b7a8d;
+    --line:#e2e8f0; --radius:14px;
+    --shadow:0 1px 2px rgba(15,42,67,.06),0 8px 24px rgba(15,42,67,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);}
+  .layout{display:flex;min-height:100vh}
+  /* ---------- barra lateral (estilo Power BI) ---------- */
+  aside{width:228px;flex:0 0 228px;background:linear-gradient(180deg,var(--navy),var(--navy2));
+        color:#dbe7f3;padding:26px 20px;display:flex;flex-direction:column;gap:26px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mark{width:38px;height:38px;border-radius:10px;background:var(--teal);
+    display:grid;place-items:center;font-weight:800;color:#fff;font-size:19px}
+  .brand b{color:#fff;font-size:15px;line-height:1.25;display:block}
+  .brand span{font-size:11.5px;color:#9db4ca}
+  nav{display:flex;flex-direction:column;gap:4px}
+  nav a{color:#c7d7e8;text-decoration:none;padding:10px 12px;border-radius:9px;
+        font-size:13.5px;display:flex;gap:10px;align-items:center}
+  nav a.active{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+  nav a:hover{background:rgba(255,255,255,.07)}
+  .side-foot{margin-top:auto;font-size:11.5px;color:#8fa8bf;line-height:1.55;
+             border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
+  /* ---------- conteúdo ---------- */
+  main{flex:1;padding:28px 32px 40px;max-width:1380px;margin:0 auto;width:100%}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  h1{font-size:27px;letter-spacing:-.02em;color:var(--navy)}
+  .headline{margin-top:6px;font-size:15px;color:var(--muted);max-width:760px;line-height:1.5}
+  .headline b{color:var(--teal)}
+  .filters{display:flex;gap:10px;flex-wrap:wrap}
+  .filters label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+                 color:var(--muted);display:block;margin-bottom:5px}
+  select{appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7a8d' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border:1px solid var(--line);border-radius:9px;padding:9px 34px 9px 12px;
+    font:inherit;font-size:13.5px;color:var(--ink);box-shadow:var(--shadow);cursor:pointer}
+  /* ---------- KPIs ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:24px 0 16px}
+  .kpi{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+       padding:18px 18px 16px;border-top:4px solid var(--teal);position:relative}
+  .kpi.amber{border-top-color:var(--amber)} .kpi.navy{border-top-color:var(--navy)}
+  .kpi.red{border-top-color:var(--red)} .kpi.green{border-top-color:var(--green)}
+  .kpi .label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .kpi .value{font-size:25px;font-weight:800;letter-spacing:-.02em;margin:7px 0 4px;color:var(--navy);
+              font-variant-numeric:tabular-nums;white-space:nowrap}
+  .kpi .sub{font-size:12px;color:var(--muted);line-height:1.45}
+  .kpi .sub b{color:var(--ink)}
+  /* ---------- cards / gráficos ---------- */
+  .grid{display:grid;grid-template-columns:1.9fr 1fr;gap:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1.9fr;gap:16px;margin-top:16px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+  .card h2{font-size:15.5px;color:var(--navy);letter-spacing:-.01em}
+  .card .desc{font-size:12.5px;color:var(--muted);margin:4px 0 14px;line-height:1.5}
+  .legend{display:flex;gap:18px;font-size:12px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+  svg{width:100%;height:auto;display:block}
+  .axis{font-size:11px;fill:var(--muted)} .gridline{stroke:var(--line);stroke-width:1}
+  .bar-e{fill:var(--teal)} .bar-s{fill:#d9a05b} .line-saldo{fill:none;stroke:var(--navy);stroke-width:2.6}
+  .dot{fill:#fff;stroke:var(--navy);stroke-width:2.4}
+  .tooltip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;font-size:12.5px;
+    padding:9px 12px;border-radius:9px;box-shadow:0 10px 26px rgba(15,42,67,.3);opacity:0;
+    transition:opacity .12s;z-index:20;line-height:1.55;font-variant-numeric:tabular-nums}
+  /* donut + barras de categoria */
+  .donut-wrap{display:flex;align-items:center;gap:18px}
+  .donut-legend{font-size:12.5px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .donut-legend div{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .donut-legend i{width:11px;height:11px;border-radius:3px;flex:0 0 11px}
+  .donut-legend b{margin-left:auto;padding-left:14px;font-variant-numeric:tabular-nums}
+  .cat-row{display:grid;grid-template-columns:150px 1fr 118px;gap:12px;align-items:center;
+           padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .cat-row:last-child{border-bottom:none}
+  .cat-track{background:#edf1f6;border-radius:99px;height:10px;overflow:hidden}
+  .cat-fill{height:100%;border-radius:99px}
+  .cat-val{text-align:right;font-variant-numeric:tabular-nums}
+  .cat-val span{color:var(--muted);font-size:11.5px}
+  /* insights */
+  .insights{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+  .insight{background:linear-gradient(160deg,#fff, #f7fafb);border:1px solid var(--line);
+           border-left:4px solid var(--teal);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .insight .tag{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+  .insight p{font-size:13.5px;line-height:1.6;margin-top:8px}
+  .insight p b{color:var(--navy)}
+  footer{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.6}
+  @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}
+    .grid,.grid2{grid-template-columns:1fr}.insights{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:760px){aside{display:none}.kpis{grid-template-columns:repeat(2,1fr)}
+    main{padding:20px 16px 32px}.insights{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand"><div class="mark">R$</div>
+      <div><b>Relatório<br>Financeiro</b><span>Pequeno negócio</span></div></div>
+    <nav>
+      <a href="#" class="active">▦&ensp;Visão geral</a>
+      <a href="#categorias">▤&ensp;Categorias</a>
+      <a href="#evolucao">↗&ensp;Evolução mensal</a>
+      <a href="#insights">✦&ensp;Insights</a>
+    </nav>
+    <div class="side-foot">Dados de exemplo gerados pelo pipeline do projeto.<br>
+      Atualizado a partir de <b style="color:#dbe7f3">transacoes_limpos.csv</b>.</div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1>Como está a saúde financeira do negócio?</h1>
+        <p class="headline" id="headline"></p>
+      </div>
+      <div class="filters">
+        <div><label for="f-periodo">Período</label>
+          <select id="f-periodo">
+            <option value="all">Ano todo</option>
+            <option value="h1">1º semestre</option>
+            <option value="h2">2º semestre</option>
+            <option value="q1">1º trimestre</option><option value="q2">2º trimestre</option>
+            <option value="q3">3º trimestre</option><option value="q4">4º trimestre</option>
+          </select></div>
+        <div><label for="f-categoria">Categoria</label>
+          <select id="f-categoria"><option value="all">Todas as categorias</option></select></div>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="grid" id="evolucao">
+      <div class="card">
+        <h2>Evolução mensal — entradas, saídas e saldo</h2>
+        <p class="desc">Barras mostram o movimento de cada mês; a linha é o saldo do mês.
+           Passe o mouse para ver os valores.</p>
+        <div class="legend">
+          <span><i style="background:var(--teal)"></i>Entradas</span>
+          <span><i style="background:#d9a05b"></i>Saídas</span>
+          <span><i style="background:var(--navy);border-radius:99px;height:4px;vertical-align:3px"></i>Saldo do mês</span>
+        </div>
+        <div id="chart-monthly"></div>
+      </div>
+      <div class="card">
+        <h2>Para onde vai o dinheiro?</h2>
+        <p class="desc">Participação de cada categoria nas saídas do período.</p>
+        <div class="donut-wrap"><div id="chart-donut"></div>
+          <div class="donut-legend" id="donut-legend"></div></div>
+      </div>
+    </section>
+
+    <section class="grid2" id="categorias">
+      <div class="card">
+        <h2>Leitura rápida</h2>
+        <p class="desc">O que os números estão dizendo, sem rodeio.</p>
+        <div id="quick-read" style="font-size:13.5px;line-height:1.75"></div>
+      </div>
+      <div class="card">
+        <h2>Saídas por categoria</h2>
+        <p class="desc">Do maior para o menor gasto — é aqui que mora a oportunidade de economizar.</p>
+        <div id="cat-bars"></div>
+      </div>
+    </section>
+
+    <section class="insights" id="insights"></section>
+
+    <footer>Dashboard gerado automaticamente pelo projeto <b>relatorios-financeiros-automatizados</b> —
+      os mesmos dados e medidas estão no kit Power BI (tema, DAX e Power Query) nesta pasta.
+      Valores de exemplo, sem dados reais.</footer>
+  </main>
+</div>
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const DATA = [{"data": "2025-01-01", "descricao": "Cartão crédito - vendas do dia", "valor": 1013.62, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-01-01", "descricao": "Boleto recebido - cliente mensalista", "valor": 433.46, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-02", "descricao": "PIX recebido - venda balcão", "valor": 239.93, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-04", "descricao": "DAS - imposto Simples Nacional", "valor": -632.87, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-01-05", "descricao": "PIX recebido - venda balcão", "valor": 986.18, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-08", "descricao": "PIX recebido - venda balcão", "valor": 838.39, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-09", "descricao": "Assinatura sistema de gestão", "valor": -99.0, "tipo": "saida", "categoria": "Software"}, {"data": "2025-01-10", "descricao": "Energia elétrica", "valor": -516.45, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-01-11", "descricao": "Boleto recebido - cliente mensalista", "valor": 319.01, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-12", "descricao": "Boleto recebido - cliente mensalista", "valor": 1153.12, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-12", "descricao": "Combustível entregas", "valor": -304.75, "tipo": "saida", "categoria": "Transporte"}, {"data": "2025-01-12", "descricao": "Marketing - anúncio redes sociais", "valor": -223.19, "tipo": "saida", "categoria": "Marketing"}, {"data": "2025-01-13", "descricao": "PIX recebido - venda balcão", "valor": 826.61, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-13", "descricao": "PIX recebido - venda balcão", "valor": 579.49, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-15", "descricao": "Salário funcionário", "valor": -2200.0, "tipo": "saida", "categoria": "Folha de pagamento"}, {"data": "2025-01-18", "descricao": "PIX recebido - venda balcão", "valor": 875.83, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-19", "descricao": "Boleto recebido - cliente mensalista", "valor": 1156.07, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-22", "descricao": "Aluguel do ponto comercial", "valor": -1800.0, "tipo": "saida", "categoria": "Aluguel"}, {"data": "2025-01-22", "descricao": "Tarifa bancária", "valor": -47.68, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-01-23", "descricao": "PIX recebido - encomenda", "valor": 402.16, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-23", "descricao": "Compra mercadoria - fornecedor Alfa", "valor": -987.8, "tipo": "saida", "categoria": "Fornecedores"}, {"data": "2025-01-24", "descricao": "PIX recebido - encomenda", "valor": 806.37, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-25", "descricao": "Boleto recebido - cliente mensalista", "valor": 250.83, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-27", "descricao": "Boleto recebido - cliente mensalista", "valor": 859.01, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-01-28", "descricao": "Internet fibra empresarial", "valor": -149.0, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-02-01", "descricao": "Energia elétrica", "valor": -443.27, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-02-02", "descricao": "Boleto recebido - cliente mensalista", "valor": 652.5, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-02-02", "descricao": "PIX recebido - venda balcão", "valor": 325.11, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-02-03", "descricao": "Cartão crédito - vendas do dia", "valor": 1327.48, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-02-04", "descricao": "Internet fibra empresarial", "valor": -149.0, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-02-04", "descricao": "Marketing - anúncio redes sociais", "valor": -282.08, "tipo": "saida", "categoria": "Marketing"}, {"data": "2025-02-05", "descricao": "PIX recebido - encomenda", "valor": 243.45, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-02-05", "descricao": "Cartão crédito - vendas do dia", "valor": 1105.79, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-02-06", "descricao": "PIX recebido - encomenda", "valor": 909.91, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-02-06", "descricao": "Combustível entregas", "valor": -426.86, "tipo": "saida", "categoria": "Transporte"}, {"data": "2025-02-09", "descricao": "Tarifa bancária", "valor": -59.02, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-02-13", "descricao": "Boleto recebido - cliente mensalista", "valor": 1428.19, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-02-13", "descricao": "PIX recebido - encomenda", "valor": 909.22, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-02-14", "descricao": "PIX recebido - encomenda", "valor": 600.86, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-02-15", "descricao": "Compra mercadoria - fornecedor Alfa", "valor": -2228.61, "tipo": "saida", "categoria": "Fornecedores"}, {"data": "2025-02-16", "descricao": "PIX recebido - encomenda", "valor": 1289.97, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-02-18", "descricao": "Aluguel do ponto comercial", "valor": -1800.0, "tipo": "saida", "categoria": "Aluguel"}, {"data": "2025-02-18", "descricao": "Boleto recebido - cliente mensalista", "valor": 1108.46, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-02-18", "descricao": "DAS - imposto Simples Nacional", "valor": -840.49, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-02-18", "descricao": "Cartão crédito - vendas do dia", "valor": 339.03, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-02-19", "descricao": "Boleto recebido - cliente mensalista", "valor": 403.93, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-02-21", "descricao": "PIX recebido - encomenda", "valor": 311.96, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-02-21", "descricao": "Cartão crédito - vendas do dia", "valor": 1026.2, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-02-24", "descricao": "Assinatura sistema de gestão", "valor": -99.0, "tipo": "saida", "categoria": "Software"}, {"data": "2025-02-25", "descricao": "Salário funcionário", "valor": -2200.0, "tipo": "saida", "categoria": "Folha de pagamento"}, {"data": "2025-02-27", "descricao": "PIX recebido - venda balcão", "valor": 425.58, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-03-01", "descricao": "Compra mercadoria - fornecedor Alfa", "valor": -991.68, "tipo": "saida", "categoria": "Fornecedores"}, {"data": "2025-03-03", "descricao": "Energia elétrica", "valor": -497.3, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-03-08", "descricao": "PIX recebido - venda balcão", "valor": 585.91, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-03-08", "descricao": "PIX recebido - venda balcão", "valor": 243.41, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-03-08", "descricao": "Assinatura sistema de gestão", "valor": -99.0, "tipo": "saida", "categoria": "Software"}, {"data": "2025-03-10", "descricao": "Cartão crédito - vendas do dia", "valor": 334.57, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-03-12", "descricao": "Boleto recebido - cliente mensalista", "valor": 452.09, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-03-13", "descricao": "Boleto recebido - cliente mensalista", "valor": 721.61, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-03-16", "descricao": "PIX recebido - venda balcão", "valor": 278.98, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-03-16", "descricao": "PIX recebido - venda balcão", "valor": 1454.13, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-03-16", "descricao": "Cartão crédito - vendas do dia", "valor": 486.83, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-03-17", "descricao": "DAS - imposto Simples Nacional", "valor": -553.28, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-03-17", "descricao": "PIX recebido - venda balcão", "valor": 1308.32, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-03-17", "descricao": "PIX recebido - encomenda", "valor": 291.38, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-03-18", "descricao": "Cartão crédito - vendas do dia", "valor": 301.4, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-03-18", "descricao": "Cartão crédito - vendas do dia", "valor": 1094.53, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-03-18", "descricao": "Marketing - anúncio redes sociais", "valor": -209.54, "tipo": "saida", "categoria": "Marketing"}, {"data": "2025-03-19", "descricao": "Combustível entregas", "valor": -488.11, "tipo": "saida", "categoria": "Transporte"}, {"data": "2025-03-19", "descricao": "Cartão crédito - vendas do dia", "valor": 925.6, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-03-21", "descricao": "Aluguel do ponto comercial", "valor": -1800.0, "tipo": "saida", "categoria": "Aluguel"}, {"data": "2025-03-22", "descricao": "Salário funcionário", "valor": -2200.0, "tipo": "saida", "categoria": "Folha de pagamento"}, {"data": "2025-03-25", "descricao": "PIX recebido - venda balcão", "valor": 939.85, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-03-25", "descricao": "Cartão crédito - vendas do dia", "valor": 859.03, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-03-26", "descricao": "Tarifa bancária", "valor": -39.25, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-03-28", "descricao": "PIX recebido - encomenda", "valor": 1435.65, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-03-28", "descricao": "Internet fibra empresarial", "valor": -149.0, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-04-01", "descricao": "PIX recebido - encomenda", "valor": 500.81, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-04-02", "descricao": "DAS - imposto Simples Nacional", "valor": -744.34, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-04-02", "descricao": "PIX recebido - venda balcão", "valor": 215.37, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-04-02", "descricao": "Tarifa bancária", "valor": -58.63, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-04-04", "descricao": "Cartão crédito - vendas do dia", "valor": 398.11, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-04-04", "descricao": "PIX recebido - encomenda", "valor": 625.12, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-04-06", "descricao": "Boleto recebido - cliente mensalista", "valor": 776.26, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-04-07", "descricao": "Internet fibra empresarial", "valor": -149.0, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-04-11", "descricao": "Marketing - anúncio redes sociais", "valor": -175.72, "tipo": "saida", "categoria": "Marketing"}, {"data": "2025-04-13", "descricao": "PIX recebido - venda balcão", "valor": 360.5, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-04-14", "descricao": "PIX recebido - encomenda", "valor": 1336.03, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-04-16", "descricao": "PIX recebido - encomenda", "valor": 429.02, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-04-18", "descricao": "Salário funcionário", "valor": -2200.0, "tipo": "saida", "categoria": "Folha de pagamento"}, {"data": "2025-04-18", "descricao": "PIX recebido - venda balcão", "valor": 1482.74, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-04-18", "descricao": "PIX recebido - encomenda", "valor": 326.38, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-04-19", "descricao": "Combustível entregas", "valor": -438.39, "tipo": "saida", "categoria": "Transporte"}, {"data": "2025-04-23", "descricao": "Energia elétrica", "valor": -396.8, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-04-23", "descricao": "Compra mercadoria - fornecedor Alfa", "valor": -3384.76, "tipo": "saida", "categoria": "Fornecedores"}, {"data": "2025-04-24", "descricao": "Boleto recebido - cliente mensalista", "valor": 1247.79, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-04-25", "descricao": "Cartão crédito - vendas do dia", "valor": 362.84, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-04-26", "descricao": "Aluguel do ponto comercial", "valor": -1800.0, "tipo": "saida", "categoria": "Aluguel"}, {"data": "2025-04-26", "descricao": "PIX recebido - encomenda", "valor": 528.78, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-04-28", "descricao": "PIX recebido - venda balcão", "valor": 201.38, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-04-28", "descricao": "Assinatura sistema de gestão", "valor": -99.0, "tipo": "saida", "categoria": "Software"}, {"data": "2025-04-28", "descricao": "PIX recebido - venda balcão", "valor": 749.06, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-05-02", "descricao": "PIX recebido - venda balcão", "valor": 735.4, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-05-03", "descricao": "Cartão crédito - vendas do dia", "valor": 713.25, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-05-04", "descricao": "Internet fibra empresarial", "valor": -149.0, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-05-05", "descricao": "DAS - imposto Simples Nacional", "valor": -572.51, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-05-05", "descricao": "Energia elétrica", "valor": -343.47, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-05-07", "descricao": "Boleto recebido - cliente mensalista", "valor": 324.29, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-05-07", "descricao": "Boleto recebido - cliente mensalista", "valor": 476.58, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-05-10", "descricao": "PIX recebido - encomenda", "valor": 587.67, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-05-11", "descricao": "Marketing - anúncio redes sociais", "valor": -241.62, "tipo": "saida", "categoria": "Marketing"}, {"data": "2025-05-12", "descricao": "PIX recebido - venda balcão", "valor": 1394.92, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-05-12", "descricao": "Boleto recebido - cliente mensalista", "valor": 360.55, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-05-13", "descricao": "Cartão crédito - vendas do dia", "valor": 1097.34, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-05-17", "descricao": "Assinatura sistema de gestão", "valor": -99.0, "tipo": "saida", "categoria": "Software"}, {"data": "2025-05-18", "descricao": "Compra mercadoria - fornecedor Alfa", "valor": -1608.32, "tipo": "saida", "categoria": "Fornecedores"}, {"data": "2025-05-19", "descricao": "Cartão crédito - vendas do dia", "valor": 964.34, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-05-19", "descricao": "Boleto recebido - cliente mensalista", "valor": 1474.39, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-05-20", "descricao": "PIX recebido - venda balcão", "valor": 239.43, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-05-20", "descricao": "Salário funcionário", "valor": -2200.0, "tipo": "saida", "categoria": "Folha de pagamento"}, {"data": "2025-05-21", "descricao": "Combustível entregas", "valor": -626.46, "tipo": "saida", "categoria": "Transporte"}, {"data": "2025-05-22", "descricao": "Aluguel do ponto comercial", "valor": -1800.0, "tipo": "saida", "categoria": "Aluguel"}, {"data": "2025-05-25", "descricao": "PIX recebido - venda balcão", "valor": 147.75, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-05-26", "descricao": "PIX recebido - venda balcão", "valor": 1091.85, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-05-27", "descricao": "Boleto recebido - cliente mensalista", "valor": 1011.3, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-05-28", "descricao": "Cartão crédito - vendas do dia", "valor": 232.63, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-05-28", "descricao": "Tarifa bancária", "valor": -26.78, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-06-01", "descricao": "Cartão crédito - vendas do dia", "valor": 1222.22, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-06-02", "descricao": "PIX recebido - encomenda", "valor": 465.42, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-06-04", "descricao": "PIX recebido - venda balcão", "valor": 1529.11, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-06-05", "descricao": "PIX recebido - encomenda", "valor": 325.6, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-06-07", "descricao": "DAS - imposto Simples Nacional", "valor": -643.14, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-06-07", "descricao": "Cartão crédito - vendas do dia", "valor": 1119.73, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-06-08", "descricao": "Cartão crédito - vendas do dia", "valor": 1574.98, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-06-08", "descricao": "Internet fibra empresarial", "valor": -149.0, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-06-09", "descricao": "Cartão crédito - vendas do dia", "valor": 1229.09, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-06-09", "descricao": "Salário funcionário", "valor": -2200.0, "tipo": "saida", "categoria": "Folha de pagamento"}, {"data": "2025-06-10", "descricao": "Boleto recebido - cliente mensalista", "valor": 1461.3, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-06-11", "descricao": "PIX recebido - encomenda", "valor": 1318.89, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-06-11", "descricao": "Cartão crédito - vendas do dia", "valor": 1075.83, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-06-12", "descricao": "PIX recebido - encomenda", "valor": 1571.49, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-06-12", "descricao": "Aluguel do ponto comercial", "valor": -1800.0, "tipo": "saida", "categoria": "Aluguel"}, {"data": "2025-06-18", "descricao": "Tarifa bancária", "valor": -36.59, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-06-18", "descricao": "PIX recebido - encomenda", "valor": 963.65, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-06-21", "descricao": "Combustível entregas", "valor": -454.7, "tipo": "saida", "categoria": "Transporte"}, {"data": "2025-06-22", "descricao": "Assinatura sistema de gestão", "valor": -99.0, "tipo": "saida", "categoria": "Software"}, {"data": "2025-06-23", "descricao": "Cartão crédito - vendas do dia", "valor": 941.11, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-06-24", "descricao": "Cartão crédito - vendas do dia", "valor": 1500.72, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-06-25", "descricao": "Marketing - anúncio redes sociais", "valor": -275.61, "tipo": "saida", "categoria": "Marketing"}, {"data": "2025-06-26", "descricao": "PIX recebido - venda balcão", "valor": 701.1, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-06-26", "descricao": "Energia elétrica", "valor": -489.12, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-06-26", "descricao": "Cartão crédito - vendas do dia", "valor": 1435.44, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-06-26", "descricao": "PIX recebido - venda balcão", "valor": 1461.22, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-06-27", "descricao": "Boleto recebido - cliente mensalista", "valor": 202.9, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-06-27", "descricao": "Boleto recebido - cliente mensalista", "valor": 995.45, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-06-27", "descricao": "Compra mercadoria - fornecedor Alfa", "valor": -3279.82, "tipo": "saida", "categoria": "Fornecedores"}, {"data": "2025-06-28", "descricao": "Cartão crédito - vendas do dia", "valor": 530.74, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-07-03", "descricao": "Boleto recebido - cliente mensalista", "valor": 1082.81, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-07-04", "descricao": "Boleto recebido - cliente mensalista", "valor": 411.31, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-07-06", "descricao": "Compra mercadoria - fornecedor Alfa", "valor": -2461.89, "tipo": "saida", "categoria": "Fornecedores"}, {"data": "2025-07-07", "descricao": "Combustível entregas", "valor": -455.59, "tipo": "saida", "categoria": "Transporte"}, {"data": "2025-07-09", "descricao": "PIX recebido - venda balcão", "valor": 305.33, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-07-10", "descricao": "Internet fibra empresarial", "valor": -149.0, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-07-10", "descricao": "Aluguel do ponto comercial", "valor": -1800.0, "tipo": "saida", "categoria": "Aluguel"}, {"data": "2025-07-10", "descricao": "Boleto recebido - cliente mensalista", "valor": 1148.88, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-07-11", "descricao": "PIX recebido - encomenda", "valor": 1194.66, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-07-11", "descricao": "PIX recebido - encomenda", "valor": 1057.22, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-07-14", "descricao": "Boleto recebido - cliente mensalista", "valor": 1241.99, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-07-15", "descricao": "Marketing - anúncio redes sociais", "valor": -348.97, "tipo": "saida", "categoria": "Marketing"}, {"data": "2025-07-17", "descricao": "PIX recebido - venda balcão", "valor": 723.4, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-07-18", "descricao": "Cartão crédito - vendas do dia", "valor": 431.36, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-07-19", "descricao": "Cartão crédito - vendas do dia", "valor": 526.33, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-07-21", "descricao": "Salário funcionário", "valor": -2200.0, "tipo": "saida", "categoria": "Folha de pagamento"}, {"data": "2025-07-22", "descricao": "PIX recebido - venda balcão", "valor": 1228.72, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-07-22", "descricao": "PIX recebido - encomenda", "valor": 1164.62, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-07-23", "descricao": "PIX recebido - encomenda", "valor": 144.15, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-07-26", "descricao": "Tarifa bancária", "valor": -50.76, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-07-26", "descricao": "Cartão crédito - vendas do dia", "valor": 691.72, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-07-26", "descricao": "Assinatura sistema de gestão", "valor": -99.0, "tipo": "saida", "categoria": "Software"}, {"data": "2025-07-26", "descricao": "DAS - imposto Simples Nacional", "valor": -744.79, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-07-27", "descricao": "Energia elétrica", "valor": -280.1, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-08-02", "descricao": "Cartão crédito - vendas do dia", "valor": 1669.12, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-08-05", "descricao": "PIX recebido - venda balcão", "valor": 1527.75, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-08-06", "descricao": "Aluguel do ponto comercial", "valor": -1800.0, "tipo": "saida", "categoria": "Aluguel"}, {"data": "2025-08-08", "descricao": "Cartão crédito - vendas do dia", "valor": 373.42, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-08-08", "descricao": "PIX recebido - venda balcão", "valor": 852.17, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-08-08", "descricao": "Cartão crédito - vendas do dia", "valor": 1390.61, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-08-10", "descricao": "Assinatura sistema de gestão", "valor": -99.0, "tipo": "saida", "categoria": "Software"}, {"data": "2025-08-10", "descricao": "Boleto recebido - cliente mensalista", "valor": 289.84, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-08-11", "descricao": "Tarifa bancária", "valor": -36.19, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-08-13", "descricao": "PIX recebido - encomenda", "valor": 764.18, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-08-15", "descricao": "PIX recebido - encomenda", "valor": 1431.59, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-08-15", "descricao": "Combustível entregas", "valor": -238.74, "tipo": "saida", "categoria": "Transporte"}, {"data": "2025-08-16", "descricao": "Energia elétrica", "valor": -388.02, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-08-18", "descricao": "Boleto recebido - cliente mensalista", "valor": 1616.62, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-08-18", "descricao": "Compra mercadoria - fornecedor Alfa", "valor": -2003.97, "tipo": "saida", "categoria": "Fornecedores"}, {"data": "2025-08-20", "descricao": "PIX recebido - venda balcão", "valor": 850.55, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-08-21", "descricao": "Cartão crédito - vendas do dia", "valor": 1257.77, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-08-21", "descricao": "DAS - imposto Simples Nacional", "valor": -575.29, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-08-21", "descricao": "Marketing - anúncio redes sociais", "valor": -257.66, "tipo": "saida", "categoria": "Marketing"}, {"data": "2025-08-23", "descricao": "PIX recebido - encomenda", "valor": 222.98, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-08-25", "descricao": "Salário funcionário", "valor": -2200.0, "tipo": "saida", "categoria": "Folha de pagamento"}, {"data": "2025-08-25", "descricao": "Internet fibra empresarial", "valor": -149.0, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-08-25", "descricao": "Cartão crédito - vendas do dia", "valor": 1187.23, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-08-26", "descricao": "PIX recebido - encomenda", "valor": 1179.14, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-08-28", "descricao": "PIX recebido - venda balcão", "valor": 1350.82, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-01", "descricao": "DAS - imposto Simples Nacional", "valor": -951.78, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-09-03", "descricao": "Energia elétrica", "valor": -467.5, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-09-03", "descricao": "Cartão crédito - vendas do dia", "valor": 388.2, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-09-03", "descricao": "PIX recebido - encomenda", "valor": 179.57, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-03", "descricao": "PIX recebido - encomenda", "valor": 795.74, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-04", "descricao": "Assinatura sistema de gestão", "valor": -99.0, "tipo": "saida", "categoria": "Software"}, {"data": "2025-09-05", "descricao": "Combustível entregas", "valor": -436.78, "tipo": "saida", "categoria": "Transporte"}, {"data": "2025-09-06", "descricao": "PIX recebido - venda balcão", "valor": 561.72, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-07", "descricao": "PIX recebido - encomenda", "valor": 766.98, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-07", "descricao": "Tarifa bancária", "valor": -41.28, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-09-07", "descricao": "Salário funcionário", "valor": -2200.0, "tipo": "saida", "categoria": "Folha de pagamento"}, {"data": "2025-09-09", "descricao": "PIX recebido - encomenda", "valor": 919.61, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-11", "descricao": "PIX recebido - encomenda", "valor": 590.45, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-11", "descricao": "Cartão crédito - vendas do dia", "valor": 870.5, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-09-12", "descricao": "Aluguel do ponto comercial", "valor": -1800.0, "tipo": "saida", "categoria": "Aluguel"}, {"data": "2025-09-12", "descricao": "Boleto recebido - cliente mensalista", "valor": 1344.72, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-13", "descricao": "Boleto recebido - cliente mensalista", "valor": 1210.44, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-13", "descricao": "Cartão crédito - vendas do dia", "valor": 1270.03, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-09-14", "descricao": "Cartão crédito - vendas do dia", "valor": 1524.67, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-09-18", "descricao": "PIX recebido - encomenda", "valor": 808.72, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-18", "descricao": "Compra mercadoria - fornecedor Alfa", "valor": -940.63, "tipo": "saida", "categoria": "Fornecedores"}, {"data": "2025-09-19", "descricao": "PIX recebido - venda balcão", "valor": 282.04, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-20", "descricao": "PIX recebido - venda balcão", "valor": 1588.28, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-20", "descricao": "Marketing - anúncio redes sociais", "valor": -218.57, "tipo": "saida", "categoria": "Marketing"}, {"data": "2025-09-21", "descricao": "Internet fibra empresarial", "valor": -149.0, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-09-24", "descricao": "Cartão crédito - vendas do dia", "valor": 923.72, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-09-25", "descricao": "PIX recebido - encomenda", "valor": 905.86, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-25", "descricao": "PIX recebido - venda balcão", "valor": 1508.61, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-26", "descricao": "PIX recebido - encomenda", "valor": 1298.22, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-27", "descricao": "PIX recebido - encomenda", "valor": 549.21, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-27", "descricao": "PIX recebido - encomenda", "valor": 1608.3, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-09-28", "descricao": "PIX recebido - encomenda", "valor": 1003.06, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-01", "descricao": "Salário funcionário", "valor": -2200.0, "tipo": "saida", "categoria": "Folha de pagamento"}, {"data": "2025-10-01", "descricao": "Boleto recebido - cliente mensalista", "valor": 1088.42, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-03", "descricao": "Aluguel do ponto comercial", "valor": -1800.0, "tipo": "saida", "categoria": "Aluguel"}, {"data": "2025-10-06", "descricao": "Boleto recebido - cliente mensalista", "valor": 328.13, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-07", "descricao": "Combustível entregas", "valor": -377.41, "tipo": "saida", "categoria": "Transporte"}, {"data": "2025-10-07", "descricao": "PIX recebido - venda balcão", "valor": 1114.91, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-08", "descricao": "Compra mercadoria - fornecedor Alfa", "valor": -3042.97, "tipo": "saida", "categoria": "Fornecedores"}, {"data": "2025-10-09", "descricao": "Assinatura sistema de gestão", "valor": -99.0, "tipo": "saida", "categoria": "Software"}, {"data": "2025-10-11", "descricao": "Marketing - anúncio redes sociais", "valor": -231.83, "tipo": "saida", "categoria": "Marketing"}, {"data": "2025-10-12", "descricao": "PIX recebido - encomenda", "valor": 1302.2, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-13", "descricao": "PIX recebido - encomenda", "valor": 1682.85, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-14", "descricao": "Boleto recebido - cliente mensalista", "valor": 264.5, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-14", "descricao": "PIX recebido - encomenda", "valor": 323.96, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-14", "descricao": "Cartão crédito - vendas do dia", "valor": 1345.26, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-10-15", "descricao": "Internet fibra empresarial", "valor": -149.0, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-10-15", "descricao": "Energia elétrica", "valor": -338.53, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-10-18", "descricao": "PIX recebido - encomenda", "valor": 908.1, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-19", "descricao": "PIX recebido - venda balcão", "valor": 716.81, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-20", "descricao": "Tarifa bancária", "valor": -49.54, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-10-20", "descricao": "PIX recebido - venda balcão", "valor": 1446.75, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-20", "descricao": "PIX recebido - venda balcão", "valor": 1416.78, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-21", "descricao": "Boleto recebido - cliente mensalista", "valor": 1153.63, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-21", "descricao": "Boleto recebido - cliente mensalista", "valor": 172.97, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-22", "descricao": "DAS - imposto Simples Nacional", "valor": -632.23, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-10-25", "descricao": "Boleto recebido - cliente mensalista", "valor": 425.16, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-25", "descricao": "Boleto recebido - cliente mensalista", "valor": 1534.64, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-10-27", "descricao": "Cartão crédito - vendas do dia", "valor": 318.05, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-10-27", "descricao": "Boleto recebido - cliente mensalista", "valor": 676.34, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-01", "descricao": "Marketing - anúncio redes sociais", "valor": -408.33, "tipo": "saida", "categoria": "Marketing"}, {"data": "2025-11-02", "descricao": "Tarifa bancária", "valor": -33.84, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-11-02", "descricao": "Energia elétrica", "valor": -412.81, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-11-03", "descricao": "Boleto recebido - cliente mensalista", "valor": 524.74, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-07", "descricao": "PIX recebido - venda balcão", "valor": 557.62, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-08", "descricao": "PIX recebido - venda balcão", "valor": 1356.22, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-08", "descricao": "PIX recebido - encomenda", "valor": 1230.78, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-09", "descricao": "Aluguel do ponto comercial", "valor": -1800.0, "tipo": "saida", "categoria": "Aluguel"}, {"data": "2025-11-11", "descricao": "Assinatura sistema de gestão", "valor": -99.0, "tipo": "saida", "categoria": "Software"}, {"data": "2025-11-11", "descricao": "PIX recebido - venda balcão", "valor": 1392.15, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-12", "descricao": "Cartão crédito - vendas do dia", "valor": 658.97, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-11-14", "descricao": "PIX recebido - encomenda", "valor": 1079.81, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-15", "descricao": "Boleto recebido - cliente mensalista", "valor": 666.22, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-16", "descricao": "Salário funcionário", "valor": -2200.0, "tipo": "saida", "categoria": "Folha de pagamento"}, {"data": "2025-11-16", "descricao": "Combustível entregas", "valor": -439.36, "tipo": "saida", "categoria": "Transporte"}, {"data": "2025-11-16", "descricao": "PIX recebido - encomenda", "valor": 1475.44, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-17", "descricao": "Boleto recebido - cliente mensalista", "valor": 864.04, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-18", "descricao": "PIX recebido - venda balcão", "valor": 1015.67, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-19", "descricao": "Boleto recebido - cliente mensalista", "valor": 943.51, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-19", "descricao": "Boleto recebido - cliente mensalista", "valor": 1787.57, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-21", "descricao": "DAS - imposto Simples Nacional", "valor": -906.34, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-11-23", "descricao": "Cartão crédito - vendas do dia", "valor": 665.53, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-11-23", "descricao": "Internet fibra empresarial", "valor": -149.0, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-11-23", "descricao": "Compra mercadoria - fornecedor Alfa", "valor": -2242.16, "tipo": "saida", "categoria": "Fornecedores"}, {"data": "2025-11-24", "descricao": "PIX recebido - encomenda", "valor": 616.1, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-24", "descricao": "Boleto recebido - cliente mensalista", "valor": 741.41, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-11-25", "descricao": "Cartão crédito - vendas do dia", "valor": 474.72, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-11-27", "descricao": "Cartão crédito - vendas do dia", "valor": 648.95, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-12-03", "descricao": "Combustível entregas", "valor": -314.46, "tipo": "saida", "categoria": "Transporte"}, {"data": "2025-12-03", "descricao": "PIX recebido - venda balcão", "valor": 417.9, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-03", "descricao": "Cartão crédito - vendas do dia", "valor": 567.95, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-12-04", "descricao": "PIX recebido - venda balcão", "valor": 841.76, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-06", "descricao": "Boleto recebido - cliente mensalista", "valor": 1172.6, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-07", "descricao": "Cartão crédito - vendas do dia", "valor": 610.13, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-12-08", "descricao": "PIX recebido - venda balcão", "valor": 1109.66, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-09", "descricao": "Cartão crédito - vendas do dia", "valor": 281.17, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-12-09", "descricao": "Cartão crédito - vendas do dia", "valor": 883.36, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-12-09", "descricao": "Energia elétrica", "valor": -400.11, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-12-10", "descricao": "Boleto recebido - cliente mensalista", "valor": 1356.37, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-10", "descricao": "PIX recebido - encomenda", "valor": 679.48, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-13", "descricao": "PIX recebido - encomenda", "valor": 1706.24, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-14", "descricao": "Salário funcionário", "valor": -2200.0, "tipo": "saida", "categoria": "Folha de pagamento"}, {"data": "2025-12-14", "descricao": "PIX recebido - encomenda", "valor": 1333.19, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-14", "descricao": "Cartão crédito - vendas do dia", "valor": 1480.14, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-12-15", "descricao": "PIX recebido - venda balcão", "valor": 1329.8, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-15", "descricao": "Compra mercadoria - fornecedor Alfa", "valor": -2659.43, "tipo": "saida", "categoria": "Fornecedores"}, {"data": "2025-12-16", "descricao": "Internet fibra empresarial", "valor": -149.0, "tipo": "saida", "categoria": "Utilidades"}, {"data": "2025-12-16", "descricao": "Boleto recebido - cliente mensalista", "valor": 215.17, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-18", "descricao": "PIX recebido - venda balcão", "valor": 426.08, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-18", "descricao": "Cartão crédito - vendas do dia", "valor": 1262.13, "tipo": "entrada", "categoria": "Impostos e taxas"}, {"data": "2025-12-19", "descricao": "Tarifa bancária", "valor": -45.55, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-12-20", "descricao": "DAS - imposto Simples Nacional", "valor": -442.32, "tipo": "saida", "categoria": "Impostos e taxas"}, {"data": "2025-12-20", "descricao": "Marketing - anúncio redes sociais", "valor": -262.67, "tipo": "saida", "categoria": "Marketing"}, {"data": "2025-12-20", "descricao": "PIX recebido - venda balcão", "valor": 1197.44, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-22", "descricao": "Assinatura sistema de gestão", "valor": -99.0, "tipo": "saida", "categoria": "Software"}, {"data": "2025-12-23", "descricao": "Aluguel do ponto comercial", "valor": -1800.0, "tipo": "saida", "categoria": "Aluguel"}, {"data": "2025-12-24", "descricao": "PIX recebido - venda balcão", "valor": 1772.78, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-26", "descricao": "Boleto recebido - cliente mensalista", "valor": 304.61, "tipo": "entrada", "categoria": "Vendas"}, {"data": "2025-12-27", "descricao": "Boleto recebido - cliente mensalista", "valor": 907.21, "tipo": "entrada", "categoria": "Vendas"}];
+const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const PALETTE = ["#0e7c7b","#16395c","#e8a13a","#5b8db8","#c0504d","#7a6fb0","#3aa17e","#b08968"];
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const brl2 = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const pct = v => (v*100).toLocaleString("pt-BR",{maximumFractionDigits:1}) + "%";
+const tooltip = document.getElementById("tooltip");
+function showTip(html, ev){ tooltip.innerHTML = html; tooltip.style.opacity = 1;
+  tooltip.style.left = (ev.clientX + 14) + "px"; tooltip.style.top = (ev.clientY + 14) + "px"; }
+function hideTip(){ tooltip.style.opacity = 0; }
+
+const catSelect = document.getElementById("f-categoria");
+[...new Set(DATA.map(d => d.categoria))].sort().forEach(c => {
+  const o = document.createElement("option"); o.value = c; o.textContent = c; catSelect.appendChild(o);
+});
+
+function filtered(){
+  const p = document.getElementById("f-periodo").value;
+  const cat = catSelect.value;
+  const ranges = {all:[1,12],h1:[1,6],h2:[7,12],q1:[1,3],q2:[4,6],q3:[7,9],q4:[10,12]};
+  const [a,b] = ranges[p];
+  return DATA.filter(d => { const m = +d.data.slice(5,7);
+    return m >= a && m <= b && (cat === "all" || d.categoria === cat); });
+}
+
+function aggregate(rows){
+  const entradas = rows.filter(r => r.valor > 0);
+  const saidas = rows.filter(r => r.valor < 0);
+  const totE = entradas.reduce((s,r) => s + r.valor, 0);
+  const totS = -saidas.reduce((s,r) => s + r.valor, 0);
+  const months = {};
+  rows.forEach(r => { const m = r.data.slice(0,7);
+    months[m] = months[m] || {mes:m, entradas:0, saidas:0};
+    if (r.valor > 0) months[m].entradas += r.valor; else months[m].saidas += -r.valor; });
+  const monthly = Object.values(months).sort((x,y) => x.mes.localeCompare(y.mes))
+    .map(m => ({...m, saldo: m.entradas - m.saidas}));
+  const cats = {};
+  saidas.forEach(r => cats[r.categoria] = (cats[r.categoria] || 0) - r.valor);
+  const categories = Object.entries(cats).map(([categoria,total]) => ({categoria,total}))
+    .sort((x,y) => y.total - x.total);
+  const best = monthly.length ? monthly.reduce((a,m) => m.saldo > a.saldo ? m : a) : null;
+  const worst = monthly.length ? monthly.reduce((a,m) => m.saldo < a.saldo ? m : a) : null;
+  return {totE, totS, saldo: totE - totS, margem: totE ? (totE - totS)/totE : 0,
+    ticket: entradas.length ? totE/entradas.length : 0, n: rows.length,
+    monthly, categories, best, worst};
+}
+const mesLabel = m => MESES[+m.slice(5,7)-1] + "/" + m.slice(2,4);
+
+function renderKpis(a){
+  const cards = [
+    ["Entradas", brl(a.totE), `<b>${a.n}</b> transações no período`, ""],
+    ["Saídas", brl(a.totS), `${pct(a.totE ? a.totS/a.totE : 0)} do que entrou`, "amber"],
+    ["Saldo", brl(a.saldo), a.saldo >= 0 ? "sobrou dinheiro no período" : "faltou dinheiro no período",
+      a.saldo >= 0 ? "green" : "red"],
+    ["Margem", pct(a.margem), "de cada R$ 100 que entram, sobram " +
+      brl(a.margem*100).replace("R$","R$ "), "navy"],
+    ["Ticket médio", brl2(a.ticket), "por entrada registrada", ""],
+    ["Melhor mês", a.best ? mesLabel(a.best.mes) : "—",
+      a.best ? `saldo de <b>${brl(a.best.saldo)}</b>` : "", "green"],
+  ];
+  document.getElementById("kpis").innerHTML = cards.map(([l,v,s,c]) =>
+    `<div class="kpi ${c}"><div class="label">${l}</div><div class="value">${v}</div>
+     <div class="sub">${s}</div></div>`).join("");
+  document.getElementById("headline").innerHTML =
+    `No período selecionado entraram <b>${brl(a.totE)}</b>, saíram <b>${brl(a.totS)}</b> e ` +
+    (a.saldo >= 0 ? `sobraram <b>${brl(a.saldo)}</b> — margem de <b>${pct(a.margem)}</b>.`
+                  : `o saldo ficou negativo em <b>${brl(a.saldo)}</b>.`);
+}
+
+function renderMonthly(a){
+  const W = 820, H = 340, pad = {l:64, r:16, t:14, b:36};
+  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const max = Math.max(1, ...a.monthly.flatMap(m => [m.entradas, m.saidas, m.saldo]));
+  const min = Math.min(0, ...a.monthly.map(m => m.saldo));
+  const y = v => pad.t + ih - (v - min) / (max - min) * ih;
+  const step = iw / Math.max(a.monthly.length, 1), bw = Math.min(26, step * 0.32);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  for (let i = 0; i <= 4; i++){ const v = min + (max-min)*i/4, yy = y(v);
+    s += `<line class="gridline" x1="${pad.l}" x2="${W-pad.r}" y1="${yy}" y2="${yy}"/>
+          <text class="axis" x="${pad.l-8}" y="${yy+4}" text-anchor="end">${(v/1000).toFixed(0)}k</text>`; }
+  const pts = [];
+  a.monthly.forEach((m,i) => { const cx = pad.l + step*i + step/2;
+    s += `<rect class="bar-e" x="${cx-bw-2}" y="${y(m.entradas)}" width="${bw}" height="${y(0)-y(m.entradas)}" rx="4"/>
+          <rect class="bar-s" x="${cx+2}" y="${y(m.saidas)}" width="${bw}" height="${y(0)-y(m.saidas)}" rx="4"/>
+          <text class="axis" x="${cx}" y="${H-12}" text-anchor="middle">${mesLabel(m.mes)}</text>
+          <rect x="${pad.l+step*i}" y="${pad.t}" width="${step}" height="${ih}" fill="transparent"
+            data-tip="<b>${mesLabel(m.mes)}</b><br>Entradas: ${brl(m.entradas)}<br>Saídas: ${brl(m.saidas)}<br>Saldo: ${brl(m.saldo)}"/>`;
+    pts.push([cx, y(m.saldo)]); });
+  if (pts.length > 1)
+    s += `<polyline class="line-saldo" points="${pts.map(p => p.join(",")).join(" ")}"/>`;
+  pts.forEach(p => s += `<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="4.5"/>`);
+  document.getElementById("chart-monthly").innerHTML = s + "</svg>";
+  document.querySelectorAll("#chart-monthly [data-tip]").forEach(el => {
+    el.addEventListener("mousemove", ev => showTip(el.dataset.tip, ev));
+    el.addEventListener("mouseleave", hideTip); });
+}
+
+function renderDonut(a){
+  const total = a.categories.reduce((s,c) => s + c.total, 0) || 1;
+  const R = 92, r = 58, C = 110; let ang = -Math.PI/2, s = "";
+  a.categories.forEach((c,i) => { const frac = c.total/total, a2 = ang + frac*Math.PI*2;
+    const large = frac > 0.5 ? 1 : 0;
+    const p = (rad,an) => `${C + rad*Math.cos(an)},${C + rad*Math.sin(an)}`;
+    s += `<path d="M${p(R,ang)} A${R},${R} 0 ${large} 1 ${p(R,a2)} L${p(r,a2)} A${r},${r} 0 ${large} 0 ${p(r,ang)} Z"
+           fill="${PALETTE[i % PALETTE.length]}" stroke="#fff" stroke-width="2"
+           data-tip="<b>${c.categoria}</b><br>${brl(c.total)} · ${pct(frac)} das saídas"/>`;
+    ang = a2; });
+  document.getElementById("chart-donut").innerHTML =
+    `<svg viewBox="0 0 220 220" style="width:210px">${s}
+     <text x="${C}" y="${C-4}" text-anchor="middle" font-size="13" fill="#6b7a8d">Saídas</text>
+     <text x="${C}" y="${C+20}" text-anchor="middle" font-size="19" font-weight="800" fill="#0f2a43">${brl(total)}</text></svg>`;
+  document.getElementById("donut-legend").innerHTML = a.categories.map((c,i) =>
+    `<div><i style="background:${PALETTE[i % PALETTE.length]}"></i>${c.categoria}
+     <b>${pct(c.total/total)}</b></div>`).join("");
+  document.querySelectorAll("#chart-donut [data-tip]").forEach(el => {
+    el.addEventListener("mousemove", ev => showTip(el.dataset.tip, ev));
+    el.addEventListener("mouseleave", hideTip); });
+}
+
+function renderCategories(a){
+  const total = a.categories.reduce((s,c) => s + c.total, 0) || 1;
+  const max = a.categories.length ? a.categories[0].total : 1;
+  document.getElementById("cat-bars").innerHTML = a.categories.map((c,i) =>
+    `<div class="cat-row"><div>${c.categoria}</div>
+     <div class="cat-track"><div class="cat-fill" style="width:${c.total/max*100}%;
+       background:${PALETTE[i % PALETTE.length]}"></div></div>
+     <div class="cat-val"><b>${brl(c.total)}</b> <span>${pct(c.total/total)}</span></div></div>`).join("");
+}
+
+function renderInsights(a){
+  const top = a.categories[0], top3 = a.categories.slice(0,3)
+    .reduce((s,c) => s + c.total, 0);
+  const half = Math.floor(a.monthly.length/2);
+  const avg = arr => arr.length ? arr.reduce((s,m) => s + m.entradas, 0)/arr.length : 0;
+  const trend = half ? (avg(a.monthly.slice(half)) - avg(a.monthly.slice(0,half))) /
+    (avg(a.monthly.slice(0,half)) || 1) : 0;
+  const fixas = a.categories.filter(c => ["Aluguel","Folha de pagamento","Software"]
+    .includes(c.categoria)).reduce((s,c) => s + c.total, 0);
+  const items = [
+    ["Tendência", trend >= 0
+      ? `As entradas estão <b>subindo ${pct(Math.abs(trend))}</b> na segunda metade do período contra a primeira — o negócio está ganhando ritmo.`
+      : `As entradas <b>caíram ${pct(Math.abs(trend))}</b> na segunda metade do período. Vale investigar o que mudou antes que vire problema.`],
+    ["Maior gasto", top
+      ? `<b>${top.categoria}</b> é a maior saída: <b>${brl(top.total)}</b> (${pct(top.total/(a.totS||1))} de tudo que saiu). As 3 maiores categorias somam ${pct(top3/(a.totS||1))} das saídas.`
+      : "Sem saídas no período selecionado."],
+    ["Melhor e pior mês", a.best
+      ? `O melhor mês foi <b>${mesLabel(a.best.mes)}</b> (saldo de ${brl(a.best.saldo)}); o mais apertado, <b>${mesLabel(a.worst.mes)}</b> (${brl(a.worst.saldo)}). Entender essa diferença é a chave do próximo passo.`
+      : "Sem meses no período selecionado."],
+    ["Saúde da margem", `Margem de <b>${pct(a.margem)}</b> ${a.margem >= 0.2
+      ? "é saudável para um pequeno negócio — há folga para investir ou formar reserva."
+      : a.margem >= 0 ? "está apertada — qualquer imprevisto vira dívida. Prioridade: cortar custo fixo ou subir preço."
+      : "negativa: o negócio gastou mais do que faturou no período."}
+      Custos fixos (aluguel, folha, software) somam <b>${brl(fixas)}</b>.`],
+  ];
+  document.getElementById("insights").innerHTML = items.map(([t,p]) =>
+    `<div class="insight"><div class="tag">${t}</div><p>${p}</p></div>`).join("");
+  document.getElementById("quick-read").innerHTML =
+    `• Entraram <b>${brl(a.totE)}</b> e saíram <b>${brl(a.totS)}</b>.<br>` +
+    `• Sobraram <b>${brl(a.saldo)}</b> (${pct(a.margem)} de margem).<br>` +
+    (top ? `• Maior gasto: <b>${top.categoria}</b>, ${brl(top.total)}.<br>` : "") +
+    (a.best ? `• Melhor mês: <b>${mesLabel(a.best.mes)}</b>. Pior: <b>${mesLabel(a.worst.mes)}</b>.` : "");
+}
+
+function render(){
+  const a = aggregate(filtered());
+  renderKpis(a); renderMonthly(a); renderDonut(a); renderCategories(a); renderInsights(a);
+}
+document.getElementById("f-periodo").addEventListener("change", render);
+catSelect.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
